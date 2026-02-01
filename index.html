@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="output.css" />
+    <title>Expanse Tracker</title>
+  </head>
+  <body>
+    <div class="max-w-4xl mx-auto px-4">
+      <header>
+        <div class="flex items-center justify-center mt-3">
+          <h1
+            class="text-5xl font-bold bg-gradient-to-r from-pink-500 via-purple-500 to-gray-100 bg-[length:200%_200%] bg-clip-text text-transparent animate-pulse"
+          >
+            Expanse Tracker
+          </h1>
+        </div>
+        <div class="flex flex-col justify-center items-center mt-5">
+          <h1 class="text-3xl font-bold">Balance</h1>
+          <span class="opacity-60 text-2xl font-bold" id="Balance"></span>
+        </div>
+        <div class="flex justify-between">
+          <div class="flex flex-col justify-center items-center mt-4">
+            <h1 class="text-3xl font-bold">Income</h1>
+            <span
+              class="opacity-100 text-2xl font-bold text-green-500"
+              id="Income"
+            ></span>
+          </div>
+          <div class="flex flex-col justify-center items-center mt-4">
+            <h1 class="text-3xl font-bold">Expanses</h1>
+            <span
+              class="opacity-100 text-2xl font-bold text-red-400"
+              id="Expanses"
+            ></span>
+          </div>
+        </div>
+      </header>
+
+      <section class="mt-4">
+        <div class="justify-center w-[865px] mx-auto">
+          <input
+            type="text"
+            class="border border-gray-300 p-1 pl-4 w-full hover:bg-white hover:opacity-100"
+            id="description"
+            placeholder="Description"
+          />
+        </div>
+        <div class="flex justify-between mt-4">
+          <input
+            type="number"
+            placeholder="Amount"
+            id="Amount"
+            class="border border-gray-300 p-1 pl-4 hover:bg-white"
+          />
+          <input
+            type="date"
+            placeholder="dd-mm-yyyy"
+            id="Date"
+            class="border border-gray-300 p-1 pl-4 hover:bg-white"
+          />
+          <select
+            id="Category"
+            class="border border-gray-300 p-1 pl-4 hover:bg-white"
+          >
+            <option value="Deposit">Deposit</option>
+            <option value="Expense">Expanse</option>
+          </select>
+        </div>
+        <div class="flex justify-between">
+          <button
+            class="rounded-2xl pr-14 pl-8 mt-6 py-1 text-white bg-blue-400 cursor-pointer"
+            id="add"
+          >
+            Add Transaction
+          </button>
+          <select id="monthFilter" class="rounded-2xl pr-4 pl-4 mt-6 py-1 text-white bg-blue-400 cursor-pointer">
+            <option value="all">All Months</option>
+            <option value="0">Jan</option>
+            <option value="1">Feb</option>
+            <option value="2">Mar</option>
+            <option value="3">Apr</option>
+            <option value="4">May</option>
+            <option value="5">Jun</option>
+            <option value="6">Jul</option>
+            <option value="7">Aug</option>
+            <option value="8">Sep</option>
+            <option value="9">Oct</option>
+            <option value="10">Nov</option>
+            <option value="11">Dec</option>
+          </select>
+        </div>
+      </section>
+      <div class="mt-6 flex justify-center">
+        <div class="w-20 h-20 relative">
+        <canvas id="expenseChart" class="!w-full !h-full"></canvas>
+        </div>
+      </div>
+      <main>
+        <div>
+          <ul
+            class="flex flex-col space-y-2 justify-center mt-7"
+            id="List"
+          ></ul>
+        </div>
+      </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="Script.js"></script>
+  </body>
+</html>
