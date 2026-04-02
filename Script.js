@@ -78,12 +78,12 @@ const renderExpanses = (list) => {
   List.innerHTML = "";
   list.forEach(expanse => {
     const li = document.createElement("li")
-    li.classList = `flex justify-between bg-gray-200 p-2 pl-3 rounded-xl`
-    li.innerHTML = `<div class="flex flex-col">
-              <span class="text-2xl ${expanse.status === "Deposit" ? `text-green-600` : `text-red-600`}">${expanse.description}-₹${expanse.amount}</span>
-              <span class="text-gray-500">${expanse.date}</span>
+    li.classList = `flex justify-between items-center bg-gray-200 p-2 pl-3 rounded-xl gap-2`
+    li.innerHTML = `<div class="flex flex-col min-w-0">
+              <span class="text-lg sm:text-2xl ${expanse.status === "Deposit" ? `text-green-600` : `text-red-600`} truncate">${expanse.description}-₹${expanse.amount}</span>
+              <span class="text-gray-500 text-sm sm:text-base">${expanse.date}</span>
             </div>
-            <button class="bg-red-500 rounded-3xl text-white pl-4 pr-4" onclick="deleteExpanse(${expanse.id})">Remove</button>`
+            <button class="bg-red-500 rounded-3xl text-white px-3 sm:px-4 py-1 text-sm sm:text-base shrink-0" onclick="deleteExpanse(${expanse.id})">Remove</button>`
     List.appendChild(li)
   })
 }
